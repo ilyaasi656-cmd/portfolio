@@ -4,63 +4,243 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio — Ilyaasi</title>
+<meta name="description" content="Portfolio: desktop apps and websites by Ilyaasi">
+<meta property="og:title" content="Portfolio — Ilyaasi">
+<meta property="og:description" content="Desktop apps and websites">
+<meta property="og:type" content="website">
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--accent:#38bdf8;--text:#e2e8f0;--muted:#94a3b8}
+:root{
+  --bg:#0b1020;--bg2:#111831;--card:#162044;--card2:#1c2855;
+  --text:#e8ecf4;--muted:#9aa6c7;--accent:#6ee7ff;--accent2:#a78bfa;
+  --border:rgba(255,255,255,.08);--shadow:0 10px 40px rgba(0,0,0,.35);
+  --radius:16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-.container{max-width:1000px;margin:0 auto;padding:24px}
-.hero{text-align:center;padding:48px 0}
-.hero h1{font-size:2.4rem;color:var(--accent)}
-.hero p{color:var(--muted);margin-top:8px}
-.badges{margin-top:12px}
-.badges img{margin:0 4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
-.card{background:var(--card);border-radius:12px;padding:20px;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}
-.card h3{color:var(--accent);margin-bottom:8px}
-.card p{color:var(--muted);font-size:.95rem}
-.card a{color:var(--accent);text-decoration:none;font-weight:600}
-.footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.9rem}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.orb1{width:420px;height:420px;background:var(--accent);top:-120px;right:-120px}
+.orb2{width:360px;height:360px;background:var(--accent2);bottom:-100px;left:-100px}
+
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,16,32,.7);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--muted);font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer}
+
+main{position:relative;z-index:1}
+section{padding:80px 0}
+.section-title{font-size:2rem;margin-bottom:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{color:var(--muted);margin-bottom:32px}
+
+.hero{min-height:88vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.2;margin-bottom:12px}
+.hero .typed{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;transition:transform .2s,box-shadow .2s;border:1px solid var(--border)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b1020;border:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(110,231,255,.3)}
+.btn-ghost{background:transparent;color:var(--text)}
+.btn-ghost:hover{background:var(--card)}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.hero-card .stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.hero-card .stat:last-child{border:none}
+.hero-card .stat span:first-child{color:var(--muted)}
+.hero-card .stat span:last-child{font-weight:700;color:var(--accent)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.about-card h3{color:var(--accent);margin-bottom:8px}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{background:var(--card);border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);transition:all .2s}
+.skill:hover{border-color:var(--accent);color:var(--accent)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.project:hover{transform:translateY(-6px);border-color:var(--accent)}
+.project h3{font-size:1.2rem}
+.project p{color:var(--muted);font-size:.95rem;flex:1}
+.project .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.project .links{display:flex;gap:12px;margin-top:8px}
+.project .links a{font-size:.9rem;font-weight:600}
+
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center}
+.contact-card p{color:var(--muted);margin-bottom:20px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-links a{padding:10px 18px;border:1px solid var(--border);border-radius:10px;transition:all .2s}
+.contact-links a:hover{border-color:var(--accent);color:var(--accent)}
+
+footer{text-align:center;padding:40px 0;color:var(--muted);border-top:1px solid var(--border);font-size:.9rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:16px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.orb{display:none}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+<nav>
+  <div class="container">
+    <div class="logo">Ilyaasi</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">نبذة</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
   <section class="hero">
-    <h1>Ilyaasi</h1>
-    <p>مطور تطبيقات سطح المكتب ومواقع ويب</p>
-    <div class="badges">
-      <img src="https://visitor-badge.laobi.icu/badge?page_id=ilyaasi656-cmd.portfolio" alt="visitors">
-      <img src="https://img.shields.io/github/stars/ilyaasi656-cmd/ben-note?style=flat" alt="stars">
-    </div>
-  </section>
-  <section>
-    <h2>المشاريع</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Ben Note (Desktop)</h3>
-        <p>تطبيق ملاحظات لسطح المكتب (WebView2) with window state persistence.</p>
-        <a href="https://github.com/ilyaasi656-cmd/ben-note">GitHub</a>
-      </div>
-      <div class="card">
-        <h3>Ben Note (Android)</h3>
-        <p>نسخة Android من تطبيق الملاحظات.</p>
-        <a href="https://github.com/ilyaasi656-cmd/ben-note-android">GitHub</a>
-      </div>
-      <div class="card">
-        <h3>DDMusic PC</h3>
-        <p>مشغل موسيقى مع visualizer و mini player.</p>
-        <a href="https://github.com/ilyaasi656-cmd/ddmusic-pc">GitHub</a>
-      </div>
-      <div class="card">
-        <h3>Satr English</h3>
-        <p>موقع لتعلم الإنجليزية بالقصص والنصوص.</p>
-        <a href="https://satr-english-8unbju.freebuff.site">Live</a> · <a href="https://github.com/ilyaasi656-cmd/satr-english">GitHub</a>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>مرحباً، أنا <span class="typed" id="typed"></span></h1>
+          <p>أبني تطبيقات سطح المكتب ومواقع ويب. أركز على تجربة مستخدم نظيفة وكود قابل للصيانة.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">عرض المشاريع</a>
+            <a class="btn btn-ghost" href="https://github.com/ilyaasi656-cmd" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="stat"><span>المشاريع</span><span>4+</span></div>
+          <div class="stat"><span>اللغات</span><span>JS, C#, HTML/CSS</span></div>
+          <div class="stat"><span>المنصات</span><span>Windows, Android, Web</span></div>
+          <div class="stat"><span>الزيارات</span><img src="https://visitor-badge.laobi.icu/badge?page_id=ilyaasi656-cmd.portfolio" alt="visitors" style="height:18px"></div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="footer">
-    <p>© 2026 Ilyaasi · <a href="https://github.com/ilyaasi656-cmd">GitHub</a></p>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">نبذة عني</h2>
+      <p class="section-sub reveal">من أنا وماذا أفعل</p>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <h3>🎯 التركيز</h3>
+          <p>تطوير تطبيقات سطح المكتب (WebView2/Electron) ومواقع ويب responsive. أهتم بالتفاصيل وتجربة المستخدم.</p>
+        </div>
+        <div class="about-card reveal">
+          <h3>🛠️ الأدوات</h3>
+          <p>JavaScript, C#, HTML, CSS, Git/GitHub, IndexedDB, WebView2.</p>
+        </div>
+      </div>
+    </div>
   </section>
-</div>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">المهارات</h2>
+      <p class="section-sub reveal">التقنيات التي أستخدمها</p>
+      <div class="skills reveal">
+        <span class="skill">JavaScript</span>
+        <span class="skill">C#</span>
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">WebView2</span>
+        <span class="skill">Electron</span>
+        <span class="skill">IndexedDB</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub Pages</span>
+        <span class="skill">Responsive Design</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">المشاريع</h2>
+      <p class="section-sub reveal">أعمال مختارة</p>
+      <div class="projects">
+        <div class="project reveal">
+          <h3>Ben Note (Desktop)</h3>
+          <p>تطبيق ملاحظات لسطح المكتب (WebView2). حفظ حجم/موضع/حالة النافذة، Enter في النص، ربط الملاحظات بمنحنيات S، تسجيل صوت.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WebView2</span><span class="tag">JS</span></div>
+          <div class="links"><a href="https://github.com/ilyaasi656-cmd/ben-note" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+        <div class="project reveal">
+          <h3>Ben Note (Android)</h3>
+          <p>نسخة Android من تطبيق الملاحظات.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">WebView</span></div>
+          <div class="links"><a href="https://github.com/ilyaasi656-cmd/ben-note-android" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+        <div class="project reveal">
+          <h3>DDMusic PC</h3>
+          <p>مشغل موسيقى مع visualizer و mini player و overlay drag-close.</p>
+          <div class="tags"><span class="tag">JS</span><span class="tag">Audio</span><span class="tag">Canvas</span></div>
+          <div class="links"><a href="https://github.com/ilyaasi656-cmd/ddmusic-pc" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+        <div class="project reveal">
+          <h3>Satr English</h3>
+          <p>موقع لتعلم الإنجليزية بالقصص والنصوص والمفردات.</p>
+          <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JS</span></div>
+          <div class="links"><a href="https://satr-english-8unbju.freebuff.site" target="_blank" rel="noopener">Live →</a><a href="https://github.com/ilyaasi656-cmd/satr-english" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">تواصل</h2>
+      <p class="section-sub reveal">لنتحدث</p>
+      <div class="contact-card reveal">
+        <p>متاح للتعاون والعمل على مشاريع جديدة.</p>
+        <div class="contact-links">
+          <a href="https://github.com/ilyaasi656-cmd" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:ilyaasi656@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Ilyaasi · Built with HTML/CSS/JS</div>
+</footer>
+
+<script>
+const words = ['Ilyaasi','مطور','مصمم'];
+let wi=0,ci=0,del=false;
+const el=document.getElementById('typed');
+function type(){
+  const w=words[wi];
+  if(!del){el.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(type,1200);return;}}
+  else{el.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}
+  setTimeout(type,del?60:110);
+}
+type();
+
+const btn=document.getElementById('menuBtn');const links=document.getElementById('navLinks');
+btn.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
 </body>
 </html>

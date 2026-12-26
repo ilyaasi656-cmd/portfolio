@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Ilyaasi</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--accent:#38bdf8;--text:#e2e8f0;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.container{max-width:1000px;margin:0 auto;padding:24px}
+.hero{text-align:center;padding:48px 0}
+.hero h1{font-size:2.4rem;color:var(--accent)}
+.hero p{color:var(--muted);margin-top:8px}
+.badges{margin-top:12px}
+.badges img{margin:0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border-radius:12px;padding:20px;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card h3{color:var(--accent);margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.card a{color:var(--accent);text-decoration:none;font-weight:600}
+.footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <h1>Ilyaasi</h1>
+    <p>مطور تطبيقات سطح المكتب ومواقع ويب</p>
+    <div class="badges">
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=ilyaasi656-cmd.portfolio" alt="visitors">
+      <img src="https://img.shields.io/github/stars/ilyaasi656-cmd/ben-note?style=flat" alt="stars">
+    </div>
+  </section>
+  <section>
+    <h2>المشاريع</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Ben Note (Desktop)</h3>
+        <p>تطبيق ملاحظات لسطح المكتب (WebView2) with window state persistence.</p>
+        <a href="https://github.com/ilyaasi656-cmd/ben-note">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Ben Note (Android)</h3>
+        <p>نسخة Android من تطبيق الملاحظات.</p>
+        <a href="https://github.com/ilyaasi656-cmd/ben-note-android">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>DDMusic PC</h3>
+        <p>مشغل موسيقى مع visualizer و mini player.</p>
+        <a href="https://github.com/ilyaasi656-cmd/ddmusic-pc">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Satr English</h3>
+        <p>موقع لتعلم الإنجليزية بالقصص والنصوص.</p>
+        <a href="https://satr-english-8unbju.freebuff.site">Live</a> · <a href="https://github.com/ilyaasi656-cmd/satr-english">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <section class="footer">
+    <p>© 2026 Ilyaasi · <a href="https://github.com/ilyaasi656-cmd">GitHub</a></p>
+  </section>
+</div>
+</body>
+</html>
